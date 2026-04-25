@@ -13,6 +13,8 @@ const projects = [
     tags: ['Product Design', 'User Research', 'Prototyping', 'Figma'],
     image: beautyTech,
     imageAlt: 'Beauty Tech project preview',
+    link: 'https://www.figma.com/proto/Ctc4rN6ovDPvAmJ51WoZpY/BeautyTech-High-Fidelity-Design?node-id=176-327&page-id=0%3A1&starting-point-node-id=29%3A228&t=RTonSEUlswJ0DZHV-1',
+    linkLabel: 'View Prototype →',
   },
   {
     title: 'Dance Baby Music Video',
@@ -22,6 +24,8 @@ const projects = [
     tags: ['Makeup Design', 'Film Makeup', 'Editorial Makeup'],
     image: danceBaby,
     imageAlt: 'Dance Baby music video preview',
+    link: 'https://www.youtube.com/watch?v=mi1bti-opgY&t=1s',
+    linkLabel: 'Watch Video →',
   },
   {
     title: 'Red Light Short Film',
@@ -36,6 +40,8 @@ const projects = [
     ],
     image: redLight,
     imageAlt: 'Red Light short film preview',
+    link: null,
+    linkLabel: null,
   },
 ]
 
@@ -115,15 +121,32 @@ function Projects() {
                     ))}
                   </div>
 
-                  {project.title === 'Beauty Tech' ? (
-                    <button
-                      type="button"
-                      onClick={() => setIsCaseStudyOpen(true)}
-                      className="mt-7 inline-flex items-center rounded-full bg-[#6b1f2a] px-6 py-2.5 text-xs font-medium uppercase tracking-[0.12em] text-[#f8f5f0] transition hover:bg-[#571922]"
-                    >
-                      View Case Study
-                    </button>
-                  ) : null}
+                  <div className="mt-7 flex flex-wrap gap-3">
+                    {project.title === 'Beauty Tech' && (
+                      <button
+                        type="button"
+                        onClick={() => setIsCaseStudyOpen(true)}
+                        className="inline-flex items-center rounded-full bg-[#6b1f2a] px-6 py-2.5 text-xs font-medium uppercase tracking-[0.12em] text-[#f8f5f0] transition hover:bg-[#571922]"
+                      >
+                        View Case Study
+                      </button>
+                    )}
+
+                    {project.link ? (
+                      
+                        href={project.link}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center rounded-full border border-[#6b1f2a] px-6 py-2.5 text-xs font-medium uppercase tracking-[0.12em] text-[#6b1f2a] transition hover:bg-[#6b1f2a] hover:text-[#f8f5f0]"
+                      >
+                        {project.linkLabel}
+                      </a>
+                    ) : (
+                      <span className="text-sm italic text-[#1a1a1a]/40">
+                        No link available
+                      </span>
+                    )}
+                  </div>
                 </div>
               </motion.article>
             ))}
@@ -199,6 +222,15 @@ function Projects() {
                     {beautyTechCaseStudy.solution}
                   </p>
                 </section>
+
+                
+                  href="https://www.figma.com/proto/Ctc4rN6ovDPvAmJ51WoZpY/BeautyTech-High-Fidelity-Design?node-id=176-327&page-id=0%3A1&starting-point-node-id=29%3A228&t=RTonSEUlswJ0DZHV-1"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center rounded-full bg-[#6b1f2a] px-6 py-2.5 text-xs font-medium uppercase tracking-[0.12em] text-[#f8f5f0] transition hover:bg-[#571922]"
+                >
+                  View Figma Prototype →
+                </a>
               </div>
             </motion.div>
           </motion.div>
